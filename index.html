@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubblia: Match Quest</title>
+<meta name="description" content="He looks cute. He is NOT cute. Pop bubbles, battle sleeping monsters and save the kingdom in Bubblia: Match Quest — a free match-3 puzzle adventure.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+  :root {
+    --bg1: #2a1a4e; --bg2: #171331;
+    --fg: #f5efff; --muted: #b9aed6;
+    --gold: #f2b93d; --gold2: #b07c1f;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    min-height: 100svh;
+    background: radial-gradient(130% 90% at 50% 0%, var(--bg1) 0%, var(--bg2) 68%);
+    color: var(--fg);
+    font-family: "Nunito", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px max(16px, env(safe-area-inset-left, 0px)) 40px max(16px, env(safe-area-inset-right, 0px));
+    text-align: center;
+  }
+  .icon {
+    width: 148px; height: 148px; border-radius: 34px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.55), 0 0 0 4px rgba(242,185,61,.5);
+  }
+  h1 {
+    font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600;
+    font-size: clamp(2rem, 7vw, 3rem); margin-top: 26px; letter-spacing: .5px;
+    text-wrap: balance;
+  }
+  .tag {
+    margin-top: 10px; font-size: clamp(1.02rem, 3.6vw, 1.25rem); font-weight: 800;
+    color: var(--gold);
+  }
+  .desc {
+    margin-top: 14px; max-width: 34rem; line-height: 1.65; color: var(--muted);
+    font-size: 1.02rem;
+  }
+  .feats {
+    margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    max-width: 36rem; padding: 0; list-style: none;
+  }
+  .feats li {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px; padding: 7px 15px; font-size: .9rem; font-weight: 700;
+  }
+  .stores { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .btn {
+    display: flex; align-items: center; gap: 12px;
+    background: #000; color: #fff; text-decoration: none;
+    border: 1.5px solid #8d82a8; border-radius: 14px;
+    padding: 11px 22px; min-width: 206px; text-align: left;
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .btn svg { width: 30px; height: 30px; flex: none; }
+  .btn small { display: block; font-size: .68rem; font-weight: 500; opacity: .85; letter-spacing: .04em; }
+  .btn b { font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
+  footer { margin-top: auto; padding-top: 48px; color: var(--muted); font-size: .82rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+  <img class="icon" src="icon.png" alt="Bubblia: Match Quest app icon — a red bubble king with a crown and sword">
+  <h1>Bubblia: Match Quest</h1>
+  <p class="tag">He looks cute. He is NOT cute.</p>
+  <p class="desc">Pop bubbles, wake the sleeping monsters and battle your way across the kingdom.
+     A free match-3 puzzle adventure with bombs, arrow heroes, crystal walls and hundreds of levels.</p>
+  <ul class="feats">
+    <li>🫧 Hundreds of levels</li>
+    <li>💣 Bombs &amp; hero items</li>
+    <li>😴 Sleeping monsters</li>
+    <li>🆓 Free to play</li>
+  </ul>
+  <div class="stores">
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ojlstudio.magicmatchkingdom">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.7 12 3.6 22.2c-.4-.3-.6-.8-.6-1.4V3.2c0-.6.2-1.1.6-1.4Z"/><path fill="#fbbc04" d="m17.4 8.3-3.7 3.7 3.7 3.7 3.5-2c1.1-.6 1.1-2.1 0-2.7l-3.5-2Z" transform="translate(-.6 .3)"/><path fill="#ea4335" d="M3.6 1.8c.3-.2.8-.3 1.2-.1l11.9 6.7-3 3L3.6 1.8Z"/><path fill="#4285f4" d="m13.7 12.6 3 3L4.8 22.4c-.4.2-.9.2-1.2-.1l10.1-9.7Z"/></svg>
+      <span><small>GET IT ON</small><b>Google Play</b></span>
+    </a>
+    <a class="btn" href="https://apps.apple.com/app/id6790012586">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5 0 0-2.3-.9-2.3-3.8ZM14.2 5.9c.6-.7 1-1.8.9-2.8-.9 0-1.9.6-2.6 1.3-.6.7-1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2Z"/></svg>
+      <span><small>DOWNLOAD ON THE</small><b>App Store</b></span>
+    </a>
+  </div>
+  <footer>© 2026 Galois Game Factory · <a href="https://www.instagram.com/bubblia.official/">@bubblia.official</a></footer>
+</body>
+</html>
