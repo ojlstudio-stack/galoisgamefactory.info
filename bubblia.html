@@ -1,91 +1,406 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bubblia: Match Quest</title>
-<meta name="description" content="He looks cute. He is NOT cute. Pop bubbles, battle sleeping monsters and save the kingdom in Bubblia: Match Quest — a free match-3 puzzle adventure.">
+<meta name="description" content="A bubble match-3 puzzle adventure. Clear the board, rescue the bubble kingdom.">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Bubblia: Match Quest">
+<meta property="og:description" content="A bubble match-3 puzzle adventure. Clear the board, rescue the bubble kingdom.">
+<meta property="og:image" content="https://galoisgamefactory.info/assets/hero.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg1: #2a1a4e; --bg2: #171331;
-    --fg: #f5efff; --muted: #b9aed6;
-    --gold: #f2b93d; --gold2: #b07c1f;
+    --ink: #2d2456;
+    --body: #5b5480;
+    --sky: #7fd3ff;
+    --sky-2: #d4f1ff;
+    --cream: #fff8ec;
+    --pink: #ff5fa2;
+    --orange: #ff9a3d;
+    --yellow: #ffcf3f;
+    --green: #4ccf7c;
+    --blue: #3fa9f5;
+    --purple: #9b6bff;
+    --red: #ff5a5a;
+    --r: 26px;
   }
-  * { margin: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    min-height: 100svh;
-    background: radial-gradient(130% 90% at 50% 0%, var(--bg1) 0%, var(--bg2) 68%);
-    color: var(--fg);
-    font-family: "Nunito", system-ui, sans-serif;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 48px max(16px, env(safe-area-inset-left, 0px)) 40px max(16px, env(safe-area-inset-right, 0px));
-    text-align: center;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--cream); color: var(--body);
+    line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  .icon {
-    width: 148px; height: 148px; border-radius: 34px;
-    box-shadow: 0 14px 40px rgba(0,0,0,.55), 0 0 0 4px rgba(242,185,61,.5);
-  }
-  h1 {
-    font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600;
-    font-size: clamp(2rem, 7vw, 3rem); margin-top: 26px; letter-spacing: .5px;
-    text-wrap: balance;
-  }
+  img, video { max-width: 100%; display: block; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: 'Baloo 2', 'Nunito', sans-serif; color: var(--ink); line-height: 1.08; font-weight: 800; }
+
   .tag {
-    margin-top: 10px; font-size: clamp(1.02rem, 3.6vw, 1.25rem); font-weight: 800;
-    color: var(--gold);
+    display: inline-block; font-weight: 800; font-size: .8rem; letter-spacing: .08em;
+    text-transform: uppercase; color: #fff; background: var(--pink);
+    padding: 6px 14px; border-radius: 99px; box-shadow: 0 3px 0 #d93a7f;
   }
-  .desc {
-    margin-top: 14px; max-width: 34rem; line-height: 1.65; color: var(--muted);
-    font-size: 1.02rem;
-  }
-  .feats {
-    margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
-    max-width: 36rem; padding: 0; list-style: none;
-  }
-  .feats li {
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
-    border-radius: 999px; padding: 7px 15px; font-size: .9rem; font-weight: 700;
-  }
-  .stores { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+  /* chunky game buttons */
   .btn {
-    display: flex; align-items: center; gap: 12px;
-    background: #000; color: #fff; text-decoration: none;
-    border: 1.5px solid #8d82a8; border-radius: 14px;
-    padding: 11px 22px; min-width: 206px; text-align: left;
-    transition: transform .12s ease, border-color .12s ease;
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.1rem;
+    padding: 13px 26px 11px; border-radius: 18px; color: #fff;
+    background: linear-gradient(180deg, #ffb13d, #ff7a1a);
+    box-shadow: 0 6px 0 #d45d0a, 0 12px 24px rgba(255,122,26,.35);
+    border: 3px solid #fff; transition: transform .12s, box-shadow .12s;
   }
-  .btn:hover { transform: translateY(-2px); border-color: var(--gold); }
-  .btn svg { width: 30px; height: 30px; flex: none; }
-  .btn small { display: block; font-size: .68rem; font-weight: 500; opacity: .85; letter-spacing: .04em; }
-  .btn b { font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
-  footer { margin-top: auto; padding-top: 48px; color: var(--muted); font-size: .82rem; }
-  footer a { color: var(--muted); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d45d0a; }
+  .btn.alt { background: linear-gradient(180deg, #62c4ff, #2b93e8); box-shadow: 0 6px 0 #1c6fb8, 0 12px 24px rgba(43,147,232,.3); }
+  .btn.alt:active { box-shadow: 0 2px 0 #1c6fb8; }
+  .btn.sm { font-size: .95rem; padding: 8px 16px 6px; border-radius: 14px; box-shadow: 0 4px 0 #d45d0a; }
+
+  /* nav */
+  nav { position: sticky; top: 12px; z-index: 50; padding: 0 16px; }
+  .nav-in {
+    max-width: 1100px; margin: 0 auto; padding: 8px 10px 8px 16px;
+    display: flex; align-items: center; gap: 24px;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+    border-radius: 99px; box-shadow: 0 8px 24px rgba(45,36,86,.12);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none;
+    font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--ink); }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .nav-links { margin-left: auto; display: flex; gap: 6px; }
+  .nav-links a { text-decoration: none; color: var(--ink); font-weight: 800; font-size: .95rem; padding: 8px 14px; border-radius: 99px; }
+  .nav-links a:hover { background: var(--sky-2); }
+
+  /* hero */
+  .hero {
+    margin-top: -64px; padding: 120px 0 150px; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #6cc9ff 0%, #a8e2ff 45%, #e3f6ff 100%);
+  }
+  .bubbles span {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(255,255,255,.25) 40%, rgba(255,255,255,.08) 70%);
+    border: 2px solid rgba(255,255,255,.6);
+    animation: float 9s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform: translateY(-26px); } }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; position: relative; }
+  .hero h1 {
+    font-size: clamp(3rem, 7.5vw, 5.4rem); margin: 18px 0 16px; color: #fff;
+    text-shadow: 0 4px 0 #2b7fd0, 0 8px 0 rgba(45,36,86,.18);
+    letter-spacing: -.01em;
+  }
+  .hero h1 em {
+    font-style: normal; display: block;
+    background: linear-gradient(90deg, var(--yellow), var(--orange) 50%, var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: none; filter: drop-shadow(0 4px 0 #fff) drop-shadow(0 6px 0 rgba(45,36,86,.15));
+  }
+  .hero .lede { font-size: 1.2rem; font-weight: 700; color: var(--ink); max-width: 480px; }
+  .cta { display: flex; gap: 16px; margin-top: 30px; flex-wrap: wrap; }
+  .note { margin-top: 18px; font-weight: 700; font-size: .92rem; color: #3b6d96; }
+  .stats { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .stat { background: #fff; border-radius: 20px; padding: 10px 18px; box-shadow: 0 5px 0 rgba(45,36,86,.1); }
+  .stat b { font-family: 'Baloo 2', sans-serif; font-size: 1.6rem; line-height: 1; color: var(--pink); margin-right: 6px; }
+  .stat:nth-child(2) b { color: var(--blue); }
+  .stat:nth-child(3) b { color: var(--green); }
+  .stat span { font-weight: 800; color: var(--ink); font-size: .9rem; }
+
+  .phone {
+    width: 280px; margin: 0 auto; border: 10px solid #fff; border-radius: 42px; overflow: hidden;
+    background: #fff; transform: rotate(4deg);
+    box-shadow: 0 30px 60px rgba(30,80,140,.35), 0 0 0 4px rgba(255,255,255,.4);
+  }
+  .phone img { border-radius: 32px; }
+  .phone-wrap { position: relative; }
+  .phone-wrap .pal { position: absolute; width: 96px; filter: drop-shadow(0 8px 10px rgba(45,36,86,.25)); animation: float 6s ease-in-out infinite; }
+
+  .wave { display: block; width: 100%; height: 70px; position: absolute; bottom: -1px; left: 0; }
+
+  /* sections */
+  section { padding: 90px 0; position: relative; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto 50px; }
+  .head h2 { font-size: clamp(2.2rem, 5vw, 3.3rem); margin: 14px 0 10px; }
+  .head p { font-size: 1.08rem; }
+
+  /* key art banner */
+  .banner { margin-top: -110px; position: relative; z-index: 2; }
+  .banner img { border-radius: var(--r); border: 8px solid #fff; box-shadow: 0 24px 50px rgba(45,36,86,.18); width: 100%; }
+
+  /* feature cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .card {
+    border-radius: var(--r); padding: 28px 24px; color: #fff; position: relative;
+    box-shadow: 0 8px 0 rgba(0,0,0,.12);
+    transition: transform .2s;
+  }
+  .card:hover { transform: translateY(-6px) rotate(-1deg); }
+  .card .ico { width: 84px; height: 84px; background: #fff; border-radius: 50%; padding: 8px; margin-bottom: 16px; box-shadow: 0 5px 0 rgba(0,0,0,.12); }
+  .card h3 { color: #fff; font-size: 1.45rem; margin-bottom: 6px; }
+  .card p { font-weight: 700; opacity: .95; font-size: .98rem; }
+  .c-red { background: linear-gradient(160deg, #ff7a7a, #f04848); }
+  .c-blue { background: linear-gradient(160deg, #6cc6ff, #2e93ea); }
+  .c-purple { background: linear-gradient(160deg, #b18cff, #7d4df0); }
+  .c-green { background: linear-gradient(160deg, #6fe39a, #2fb866); }
+
+  /* trailer */
+  .sunny { background: linear-gradient(180deg, #fff3c4, #ffe38a); }
+  .tv { border-radius: var(--r); overflow: hidden; border: 8px solid #fff; box-shadow: 0 20px 44px rgba(214,150,0,.3); background: #fff; }
+  .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; max-width: 700px; margin: 26px auto 0; }
+  .clips video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #fff; border-radius: 22px; border: 6px solid #fff; box-shadow: 0 12px 28px rgba(214,150,0,.25); }
+
+  /* heroes */
+  .candy { background: linear-gradient(180deg, #ffe4f1, #f1e6ff); }
+  .split { display: grid; grid-template-columns: .95fr 1.05fr; gap: 50px; align-items: center; }
+  .split h2 { font-size: clamp(2.2rem, 4.6vw, 3.2rem); margin: 14px 0 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .chip { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 99px; padding: 5px 16px 5px 5px; font-weight: 800; color: var(--ink); box-shadow: 0 4px 0 rgba(45,36,86,.08); }
+  .chip img { width: 38px; height: 38px; }
+  .cast { aspect-ratio: 1200 / 232; object-fit: cover; object-position: top; filter: drop-shadow(0 16px 24px rgba(125,77,240,.2)); }
+
+  /* screenshots */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+  .shot { background: #fff; border-radius: 22px; padding: 10px 10px 0; box-shadow: 0 14px 30px rgba(45,36,86,.14); transition: transform .2s; }
+  .shot:nth-child(1) { transform: rotate(-2deg); }
+  .shot:nth-child(3) { transform: rotate(2deg); }
+  .shot:hover { transform: rotate(0) scale(1.03); }
+  .shot img { border-radius: 14px; }
+  .shot figcaption { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink); text-align: center; padding: 12px 8px 14px; font-size: 1.1rem; }
+
+  /* final */
+  .final-box {
+    text-align: center; border-radius: 36px; padding: 64px 24px; color: #fff; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #ff6fa9, #ff9a3d 60%, #ffcf3f);
+    box-shadow: 0 12px 0 #e2537f33, 0 30px 60px rgba(255,111,169,.35);
+  }
+  .final-box img.icon { width: 110px; height: 110px; margin: 0 auto 20px; border-radius: 28px; border: 6px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,.15); }
+  .final-box h2 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.4rem); text-shadow: 0 4px 0 rgba(160,40,80,.3); }
+  .final-box p { font-weight: 700; font-size: 1.1rem; max-width: 520px; margin: 10px auto 0; }
+  .final-box .cta { justify-content: center; }
+  .final-box .btn { background: #fff; color: var(--pink); box-shadow: 0 6px 0 #e9c1d3; border-color: #fff; }
+  .final-box .btn.alt { background: transparent; color: #fff; box-shadow: none; }
+
+  /* footer */
+  footer { background: var(--ink); color: #c9c2ea; padding: 56px 0 40px; margin-top: 90px; }
+  footer .brand { color: #fff; }
+  .foot-grid { display: flex; gap: 48px; flex-wrap: wrap; justify-content: space-between; }
+  .foot-grid h4 { font-family: 'Baloo 2', sans-serif; color: var(--yellow); font-size: 1rem; margin-bottom: 10px; }
+  .foot-grid a:not(.brand) { display: block; color: #c9c2ea; text-decoration: none; font-weight: 700; margin-bottom: 6px; }
+  .foot-grid a:not(.brand):hover { color: #fff; }
+  .foot-grid .muted { display: block; color: #8f87b8; font-weight: 700; margin-bottom: 6px; }
+  .foot-grid .soon { font-size: .72rem; background: rgba(255,207,63,.18); color: var(--yellow); padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+  .copy { margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .split { grid-template-columns: 1fr; }
+    .hero { padding: 110px 0 140px; text-align: center; }
+    .hero .lede { margin: 0 auto; }
+    .cta, .stats { justify-content: center; }
+    .nav-links { display: none; }
+    .banner { margin-top: -90px; }
+    .shot:nth-child(n) { transform: none; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-  <img class="icon" src="icon.png" alt="Bubblia: Match Quest app icon — a red bubble king with a crown and sword">
-  <h1>Bubblia: Match Quest</h1>
-  <p class="tag">He looks cute. He is NOT cute.</p>
-  <p class="desc">Pop bubbles, wake the sleeping monsters and battle your way across the kingdom.
-     A free match-3 puzzle adventure with bombs, arrow heroes, crystal walls and hundreds of levels.</p>
-  <ul class="feats">
-    <li>🫧 Hundreds of levels</li>
-    <li>💣 Bombs &amp; hero items</li>
-    <li>😴 Sleeping monsters</li>
-    <li>🆓 Free to play</li>
-  </ul>
-  <div class="stores">
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ojlstudio.magicmatchkingdom">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.7 12 3.6 22.2c-.4-.3-.6-.8-.6-1.4V3.2c0-.6.2-1.1.6-1.4Z"/><path fill="#fbbc04" d="m17.4 8.3-3.7 3.7 3.7 3.7 3.5-2c1.1-.6 1.1-2.1 0-2.7l-3.5-2Z" transform="translate(-.6 .3)"/><path fill="#ea4335" d="M3.6 1.8c.3-.2.8-.3 1.2-.1l11.9 6.7-3 3L3.6 1.8Z"/><path fill="#4285f4" d="m13.7 12.6 3 3L4.8 22.4c-.4.2-.9.2-1.2-.1l10.1-9.7Z"/></svg>
-      <span><small>GET IT ON</small><b>Google Play</b></span>
-    </a>
-    <a class="btn" href="https://apps.apple.com/app/id6790012586">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5 0 0-2.3-.9-2.3-3.8ZM14.2 5.9c.6-.7 1-1.8.9-2.8-.9 0-1.9.6-2.6 1.3-.6.7-1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2Z"/></svg>
-      <span><small>DOWNLOAD ON THE</small><b>App Store</b></span>
-    </a>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="icon.png" alt="">Bubblia</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#media">Trailer</a>
+      <a href="#heroes">Heroes</a>
+    </div>
+    <a class="btn sm" href="#get">Play free</a>
   </div>
-  <footer>© 2026 Galois Game Factory · <a href="https://www.instagram.com/bubblia.official/">@bubblia.official</a></footer>
+</nav>
+
+<header id="top" class="hero">
+  <div class="bubbles" aria-hidden="true">
+    <span style="width:90px;height:90px;left:4%;top:22%"></span>
+    <span style="width:40px;height:40px;left:14%;top:70%;animation-delay:-3s"></span>
+    <span style="width:60px;height:60px;left:46%;top:14%;animation-delay:-5s"></span>
+    <span style="width:120px;height:120px;right:3%;top:55%;animation-delay:-2s"></span>
+    <span style="width:34px;height:34px;right:12%;top:18%;animation-delay:-6s"></span>
+    <span style="width:52px;height:52px;left:38%;bottom:22%;animation-delay:-4s"></span>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Match-3 Puzzle Adventure</span>
+      <h1>Bubblia: <em>Match Quest</em></h1>
+      <p class="lede">He looks cute. He is NOT cute. Clear every bubble on the board to free the kingdom. Easy to learn, tuned over thousands of hand-verified levels.</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.ojlstudio.magicmatchkingdom">▶ Google Play</a>
+        <a class="btn alt" href="https://apps.apple.com/app/id6790012586">App Store</a>
+      </div>
+      <p class="note">Free to play on Android &amp; iPhone</p>
+      <div class="stats">
+        <div class="stat"><b>100+</b><span>Levels</span></div>
+        <div class="stat"><b>5</b><span>Bubble heroes</span></div>
+        <div class="stat"><b>4</b><span>Power-ups</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <img src="assets/shot-game.webp" alt="Bubblia gameplay on a phone, level 75" width="280" height="606">
+      </div>
+      <img class="pal" src="assets/ico-knight.webp" alt="" style="left:0;top:8%">
+      <img class="pal" src="assets/ico-wizard.webp" alt="" style="right:0;bottom:6%;animation-delay:-3s">
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 80 480 0 720 30 S1200 70 1440 25 V70 H0Z" fill="#fff8ec"/></svg>
+</header>
+
+<div class="wrap banner">
+  <img src="assets/hero.webp" alt="The bubble heroes celebrating in a flower-filled mushroom village" loading="lazy">
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Gameplay</span>
+      <h2>One simple rule</h2>
+      <p>Match colours, clear the whole board, move on. The heroes, power-ups and blockers all exist to make that one rule interesting.</p>
+    </div>
+    <div class="cards">
+      <div class="card c-red">
+        <img class="ico" src="assets/ico-knight.webp" alt="">
+        <h3>Full-board puzzles</h3>
+        <p>Every level is solvable and verified — no dead boards, no pay-to-pass walls.</p>
+      </div>
+      <div class="card c-blue">
+        <img class="ico" src="assets/ico-wizard.webp" alt="">
+        <h3>Power-ups that matter</h3>
+        <p>Sword, bomb, archer and crown. Each one changes the board in a different way.</p>
+      </div>
+      <div class="card c-purple">
+        <img class="ico" src="assets/ico-bomber.webp" alt="">
+        <h3>Blockers to break</h3>
+        <p>Sleeping stone bubbles sit in your way until you crack them open.</p>
+      </div>
+      <div class="card c-green">
+        <img class="ico" src="assets/ico-archer.webp" alt="">
+        <h3>Play offline</h3>
+        <p>No account, no connection needed. Your progress stays on your device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="media" class="sunny">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Trailer</span>
+      <h2>See it in motion</h2>
+    </div>
+    <div class="tv">
+      <video src="assets/intro.mp4" poster="assets/intro-poster.webp" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="clips">
+      <video src="assets/clip1.mp4" poster="assets/clip1-poster.webp" controls playsinline preload="none"></video>
+      <video src="assets/clip2.mp4" poster="assets/clip2-poster.webp" controls playsinline preload="none"></video>
+    </div>
+  </div>
+</section>
+
+<section id="heroes" class="candy">
+  <div class="wrap split">
+    <div>
+      <span class="tag">The cast</span>
+      <h2>Five heroes, five colours</h2>
+      <p>Each colour on the board is a character with a job. The knight leads, the wizard clears, the bomber breaks through — and their crowned kings show up when a level really matters.</p>
+      <div class="chips">
+        <span class="chip"><img src="assets/ico-knight.webp" alt="">Knight</span>
+        <span class="chip"><img src="assets/ico-archer.webp" alt="">Archer</span>
+        <span class="chip"><img src="assets/ico-wizard.webp" alt="">Wizard</span>
+        <span class="chip"><img src="assets/ico-bomber.webp" alt="">Bomber</span>
+        <span class="chip"><img src="assets/ico-pirate.webp" alt="">Pirate</span>
+      </div>
+    </div>
+    <img class="cast" src="assets/cast.webp" alt="The five bubble heroes" loading="lazy">
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Screenshots</span>
+      <h2>Worlds to clear</h2>
+    </div>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="assets/shot-village.webp" alt="Two crowned bubble characters in the village" loading="lazy">
+        <figcaption>🏡 The village</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shot-snow.webp" alt="A crowned red bubble climbing a snowy crystal mountain" loading="lazy">
+        <figcaption>❄️ Crystal peaks</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shot-villains.webp" alt="Purple and yellow villain bubbles in a stormy ruin" loading="lazy">
+        <figcaption>⚡ Stormy ruins</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div id="get" class="wrap">
+  <div class="final-box">
+    <img class="icon" src="icon.png" alt="Bubblia: Match Quest app icon">
+    <h2>Ready to pop some bubbles?</h2>
+    <p>Bubblia: Match Quest is free on Google Play and the App Store.</p>
+    <div class="cta">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ojlstudio.magicmatchkingdom">▶ Google Play</a>
+      <a class="btn alt" href="https://apps.apple.com/app/id6790012586">App Store</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="icon.png" alt="">Bubblia</a>
+        <p style="max-width:280px;margin-top:10px;font-size:.92rem;">A bubble match-3 puzzle adventure by <a href="index.html" style="color:#fff">Galois Game Factory</a>.</p>
+      </div>
+      <div>
+        <h4>Game</h4>
+        <a href="#features">Features</a>
+        <a href="#media">Trailer</a>
+        <a href="#heroes">Heroes</a>
+        <a href="#screenshots">Screenshots</a>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.ojlstudio.magicmatchkingdom">Google Play</a>
+        <a href="https://apps.apple.com/app/id6790012586">App Store</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:admin@galoisgamefactory.info?subject=Bubblia%20Support">Help &amp; bug reports</a>
+        <a href="https://www.instagram.com/bubblia.official/">Instagram @bubblia.official</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="index.html">Galois Game Factory</a>
+        <a href="mailto:admin@galoisgamefactory.info?subject=Business%20Inquiry">Business inquiries</a>
+        <a href="https://ojlstudio-stack.github.io/ojlstudio.github.io/privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Galois Game Factory Co., Ltd. (주식회사 갈루아게임팩토리) · Business Reg. No. 133-81-47487</p>
+  </div>
+</footer>
+
 </body>
 </html>
