@@ -1,0 +1,26 @@
+:root { --ink:#2d2456; --body:#5b5480; --cream:#fff8ec; --pink:#ff5fa2; --line:#eadfce; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Nunito',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--cream); color:var(--body);
+  line-height:1.7; font-size:16.5px; -webkit-font-smoothing:antialiased; }
+a { color:#d93a7f; }
+.wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+nav { background:linear-gradient(180deg,#6cc9ff,#a8e2ff); }
+nav .wrap { display:flex; align-items:center; gap:12px; padding-top:14px; padding-bottom:14px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);
+  font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.25rem; }
+.brand img { width:36px; height:36px; border-radius:10px; }
+nav .links { margin-left:auto; display:flex; gap:14px; font-weight:800; font-size:.92rem; }
+nav .links a { color:var(--ink); text-decoration:none; }
+header.page { padding:44px 0 8px; }
+h1 { font-family:'Baloo 2',sans-serif; color:var(--ink); font-size:clamp(2rem,6vw,2.7rem); line-height:1.1; }
+.meta { margin-top:10px; font-size:.92rem; }
+main { padding:18px 0 56px; }
+h2 { font-family:'Baloo 2',sans-serif; color:var(--ink); font-size:1.3rem; margin:30px 0 6px; }
+p { margin-bottom:10px; }
+ul { margin:6px 0 12px 22px; }
+li { margin-bottom:6px; }
+strong { color:var(--ink); }
+.box { background:#fff; border-radius:20px; padding:20px 22px; box-shadow:0 6px 0 rgba(45,36,86,.06); margin:18px 0; }
+.mail { font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(.95rem,4.4vw,1.25rem); overflow-wrap:anywhere; }
+footer { border-top:1px solid var(--line); padding:24px 0 44px; font-size:.84rem; line-height:1.8; }
+footer a { margin-right:14px; }
